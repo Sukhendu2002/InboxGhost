@@ -25,7 +25,7 @@ export function MessageViewer({ address, messageId }: MessageViewerProps) {
       try {
         const messageData = await ApiClient.getMessage(address, messageId);
         setMessage(messageData);
-      } catch (error) {
+      } catch {
         toast.error('Failed to load message');
       } finally {
         setIsLoading(false);

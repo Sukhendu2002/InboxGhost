@@ -12,24 +12,24 @@ export class ApiClient {
       body: JSON.stringify({ ttl, customAlias }),
     });
 
-    const result: APIResponse = await response.json();
+    const result: APIResponse<{ address: string; expiresAt: string }> = await response.json();
     
     if (!result.success) {
       throw new Error(result.error || 'Failed to generate address');
     }
 
-    return result.data;
+    return result.data!;
   }
 
   static async getAddressInfo(address: string): Promise<AddressMetadata> {
     const response = await fetch(`${API_BASE_URL}/address/${encodeURIComponent(address)}/info`);
-    const result: APIResponse = await response.json();
+    const result: APIResponse<AddressMetadata> = await response.json();
     
     if (!result.success) {
       throw new Error(result.error || 'Failed to get address info');
     }
 
-    return result.data;
+    return result.data!;
   }
 
   static async deleteAddress(address: string): Promise<void> {
@@ -37,7 +37,7 @@ export class ApiClient {
       method: 'DELETE',
     });
 
-    const result: APIResponse = await response.json();
+    const result: APIResponse<void> = await response.json();
     
     if (!result.success) {
       throw new Error(result.error || 'Failed to delete address');
@@ -46,24 +46,24 @@ export class ApiClient {
 
   static async getMessages(address: string, page: number = 1, limit: number = 20): Promise<{ messages: MessageSummary[]; hasMore: boolean }> {
     const response = await fetch(`${API_BASE_URL}/inbox/${encodeURIComponent(address)}?page=${page}&limit=${limit}`);
-    const result: APIResponse = await response.json();
+    const result: APIResponse<{ messages: MessageSummary[]; hasMore: boolean }> = await response.json();
     
     if (!result.success) {
       throw new Error(result.error || 'Failed to get messages');
     }
 
-    return result.data;
+    return result.data!;
   }
 
   static async getMessage(address: string, messageId: string): Promise<EmailMessage> {
     const response = await fetch(`${API_BASE_URL}/inbox/${encodeURIComponent(address)}/messages/${messageId}`);
-    const result: APIResponse = await response.json();
+    const result: APIResponse<{ message: EmailMessage }> = await response.json();
     
     if (!result.success) {
       throw new Error(result.error || 'Failed to get message');
     }
 
-    return result.data.message;
+    return result.data!.message;
   }
 
   static async deleteMessage(address: string, messageId: string): Promise<void> {
@@ -71,7 +71,7 @@ export class ApiClient {
       method: 'DELETE',
     });
 
-    const result: APIResponse = await response.json();
+    const result: APIResponse<void> = await response.json();
     
     if (!result.success) {
       throw new Error(result.error || 'Failed to delete message');

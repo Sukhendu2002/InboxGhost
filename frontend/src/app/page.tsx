@@ -72,7 +72,7 @@ export default function Home() {
     }
   }, [currentAddress, addMessage, setConnected, clearInbox]);
 
-  const handleAddressGenerated = (address: string, expiresAt: string) => {
+  const handleAddressGenerated = (address: string) => {
     setCurrentAddress(address);
     setSelectedMessageId(null);
   };

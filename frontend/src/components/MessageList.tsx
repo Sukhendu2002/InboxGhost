@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useCallback } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -20,18 +20,18 @@ interface MessageListProps {
 export function MessageList({ address, messages, onMessageSelect, selectedMessageId }: MessageListProps) {
   const { setMessages, setLoading, setError } = useInboxStore();
 
-  const loadMessages = async () => {
+  const loadMessages = useCallback(async () => {
     setLoading(true);
     try {
       const result = await ApiClient.getMessages(address);
       setMessages(result.messages);
-    } catch (error) {
-      setError(error instanceof Error ? error.message : 'Failed to load messages');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to load messages');
       toast.error('Failed to load messages');
     } finally {
       setLoading(false);
     }
-  };
+  }, [address, setMessages, setLoading, setError]);
 
   const deleteMessage = async (messageId: string, e: React.MouseEvent) => {
     e.stopPropagation();
@@ -39,7 +39,7 @@ export function MessageList({ address, messages, onMessageSelect, selectedMessag
       await ApiClient.deleteMessage(address, messageId);
       await loadMessages(); // Refresh the list
       toast.success('Message deleted');
-    } catch (error) {
+    } catch {
       toast.error('Failed to delete message');
     }
   };
@@ -60,7 +60,7 @@ export function MessageList({ address, messages, onMessageSelect, selectedMessag
     if (address) {
       loadMessages();
     }
-  }, [address]);
+  }, [address, loadMessages]);
 
   if (messages.length === 0) {
     return (

@@ -74,7 +74,8 @@ async function startServer() {
 
     // Start SMTP receiver
     const smtpReceiver = new SMTPReceiver();
-    smtpReceiver.start(2525);
+    smtpReceiver.start(2527);
+    logger.info('SMTP receiver started on port 2527');
 
     // Start server
     server.listen(PORT, () => {

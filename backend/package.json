@@ -19,6 +19,8 @@
   "dependencies": {
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.3",
+    "@types/mailparser": "^3.4.6",
+    "@types/morgan": "^1.9.10",
     "@types/node": "^24.5.0",
     "@types/nodemailer": "^7.0.1",
     "@types/smtp-server": "^3.5.12",
@@ -38,9 +40,5 @@
     "ts-node": "^10.9.2",
     "typescript": "^5.9.2",
     "winston": "^3.17.0"
-  },
-  "devDependencies": {
-    "@types/mailparser": "^3.4.6",
-    "@types/morgan": "^1.9.10"
   }
 }

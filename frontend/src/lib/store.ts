@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { MessageSummary, EmailMessage, WebSocketEvent } from './types';
+import { MessageSummary, EmailMessage } from './types';
 
 interface InboxStore {
   currentAddress: string | null;
@@ -20,7 +20,7 @@ interface InboxStore {
   clearInbox: () => void;
 }
 
-export const useInboxStore = create<InboxStore>((set, get) => ({
+export const useInboxStore = create<InboxStore>((set) => ({
   currentAddress: null,
   messages: [],
   selectedMessage: null,

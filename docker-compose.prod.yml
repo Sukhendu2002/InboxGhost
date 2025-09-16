@@ -23,26 +23,12 @@ services:
       - FRONTEND_URL=https://inboxghost.email
       - EMAIL_DOMAIN=inboxghost.email
       - PORT=3001
+      - SMTP_PORT=2527
       - LOG_LEVEL=info
     volumes:
       - ./backend/logs:/app/logs
     depends_on:
       - redis
-    networks:
-      - inboxghost-network
-
-  frontend:
-    build:
-      context: ./frontend
-      dockerfile: Dockerfile.prod
-    container_name: inboxghost-frontend-prod
-    restart: unless-stopped
-    environment:
-      - NODE_ENV=production
-      - NEXT_PUBLIC_API_URL=https://inboxghost.email/api/v1
-      - NEXT_PUBLIC_WS_URL=https://inboxghost.email
-    depends_on:
-      - backend
     networks:
       - inboxghost-network
 
@@ -60,7 +46,6 @@ services:
       - ./nginx/ssl:/etc/nginx/ssl
       - ./nginx/logs:/var/log/nginx
     depends_on:
-      - frontend
       - backend
     networks:
       - inboxghost-network
