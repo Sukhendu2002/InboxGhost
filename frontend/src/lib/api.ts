@@ -1,0 +1,80 @@
+import { APIResponse, AddressMetadata, MessageSummary, EmailMessage } from './types';
+
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001/api/v1';
+
+export class ApiClient {
+  static async generateAddress(ttl?: number, customAlias?: string): Promise<{ address: string; expiresAt: string }> {
+    const response = await fetch(`${API_BASE_URL}/address`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ ttl, customAlias }),
+    });
+
+    const result: APIResponse = await response.json();
+    
+    if (!result.success) {
+      throw new Error(result.error || 'Failed to generate address');
+    }
+
+    return result.data;
+  }
+
+  static async getAddressInfo(address: string): Promise<AddressMetadata> {
+    const response = await fetch(`${API_BASE_URL}/address/${encodeURIComponent(address)}/info`);
+    const result: APIResponse = await response.json();
+    
+    if (!result.success) {
+      throw new Error(result.error || 'Failed to get address info');
+    }
+
+    return result.data;
+  }
+
+  static async deleteAddress(address: string): Promise<void> {
+    const response = await fetch(`${API_BASE_URL}/address/${encodeURIComponent(address)}`, {
+      method: 'DELETE',
+    });
+
+    const result: APIResponse = await response.json();
+    
+    if (!result.success) {
+      throw new Error(result.error || 'Failed to delete address');
+    }
+  }
+
+  static async getMessages(address: string, page: number = 1, limit: number = 20): Promise<{ messages: MessageSummary[]; hasMore: boolean }> {
+    const response = await fetch(`${API_BASE_URL}/inbox/${encodeURIComponent(address)}?page=${page}&limit=${limit}`);
+    const result: APIResponse = await response.json();
+    
+    if (!result.success) {
+      throw new Error(result.error || 'Failed to get messages');
+    }
+
+    return result.data;
+  }
+
+  static async getMessage(address: string, messageId: string): Promise<EmailMessage> {
+    const response = await fetch(`${API_BASE_URL}/inbox/${encodeURIComponent(address)}/messages/${messageId}`);
+    const result: APIResponse = await response.json();
+    
+    if (!result.success) {
+      throw new Error(result.error || 'Failed to get message');
+    }
+
+    return result.data.message;
+  }
+
+  static async deleteMessage(address: string, messageId: string): Promise<void> {
+    const response = await fetch(`${API_BASE_URL}/inbox/${encodeURIComponent(address)}/messages/${messageId}`, {
+      method: 'DELETE',
+    });
+
+    const result: APIResponse = await response.json();
+    
+    if (!result.success) {
+      throw new Error(result.error || 'Failed to delete message');
+    }
+  }
+}

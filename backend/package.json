@@ -1,0 +1,46 @@
+{
+  "name": "inboxghost-backend",
+  "version": "1.0.0",
+  "description": "Disposable email service backend",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "nodemon --exec ts-node src/index.ts",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "email",
+    "disposable",
+    "temporary"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.3",
+    "@types/node": "^24.5.0",
+    "@types/nodemailer": "^7.0.1",
+    "@types/smtp-server": "^3.5.12",
+    "bull": "^4.16.5",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.2",
+    "express": "^5.1.0",
+    "helmet": "^8.1.0",
+    "mailparser": "^3.7.4",
+    "morgan": "^1.10.1",
+    "nanoid": "^3.3.11",
+    "nodemailer": "^7.0.6",
+    "nodemon": "^3.1.10",
+    "redis": "^5.8.2",
+    "smtp-server": "^3.14.0",
+    "socket.io": "^4.8.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.2",
+    "winston": "^3.17.0"
+  },
+  "devDependencies": {
+    "@types/mailparser": "^3.4.6",
+    "@types/morgan": "^1.9.10"
+  }
+}
