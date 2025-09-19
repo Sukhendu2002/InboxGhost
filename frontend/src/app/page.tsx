@@ -104,7 +104,10 @@ export default function Home() {
         {/* Main Content */}
         <div className="space-y-8">
           {/* Email Generator */}
-          <EmailGenerator onAddressGenerated={handleAddressGenerated} />
+          <EmailGenerator 
+            onAddressGenerated={handleAddressGenerated}
+            currentAddress={currentAddress}
+          />
 
           {/* Inbox Section */}
           {currentAddress && (

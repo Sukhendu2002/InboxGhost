@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -11,13 +11,25 @@ import { toast } from 'sonner';
 
 interface EmailGeneratorProps {
   onAddressGenerated: (address: string, expiresAt: string) => void;
+  currentAddress?: string | null;
+  expiresAt?: string | null;
 }
 
-export function EmailGenerator({ onAddressGenerated }: EmailGeneratorProps) {
+export function EmailGenerator({ onAddressGenerated, currentAddress: propCurrentAddress, expiresAt: propExpiresAt }: EmailGeneratorProps) {
   const [isGenerating, setIsGenerating] = useState(false);
   const [customAlias, setCustomAlias] = useState('');
-  const [currentAddress, setCurrentAddress] = useState<string | null>(null);
-  const [expiresAt, setExpiresAt] = useState<string | null>(null);
+  const [currentAddress, setCurrentAddress] = useState<string | null>(propCurrentAddress || null);
+  const [expiresAt, setExpiresAt] = useState<string | null>(propExpiresAt || null);
+
+  // Sync with props when they change
+  useEffect(() => {
+    if (propCurrentAddress) {
+      setCurrentAddress(propCurrentAddress);
+    }
+    if (propExpiresAt) {
+      setExpiresAt(propExpiresAt);
+    }
+  }, [propCurrentAddress, propExpiresAt]);
 
   const generateAddress = async () => {
     setIsGenerating(true);

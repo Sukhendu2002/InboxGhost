@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useCallback } from 'react';
+import { useEffect, useCallback, useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -19,12 +19,14 @@ interface MessageListProps {
 
 export function MessageList({ address, messages, onMessageSelect, selectedMessageId }: MessageListProps) {
   const { setMessages, setLoading, setError, isLoading } = useInboxStore();
+  const [lastRefresh, setLastRefresh] = useState<Date | null>(null);
 
   const loadMessages = useCallback(async () => {
     setLoading(true);
     try {
       const result = await ApiClient.getMessages(address);
       setMessages(result.messages);
+      setLastRefresh(new Date());
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to load messages');
       toast.error('Failed to load messages');
@@ -59,6 +61,13 @@ export function MessageList({ address, messages, onMessageSelect, selectedMessag
   useEffect(() => {
     if (address) {
       loadMessages();
+      
+      // Set up auto-refresh every 10 seconds
+      const interval = setInterval(() => {
+        loadMessages();
+      }, 10000);
+      
+      return () => clearInterval(interval);
     }
   }, [address, loadMessages]);
 
@@ -71,16 +80,23 @@ export function MessageList({ address, messages, onMessageSelect, selectedMessag
               <Mail className="h-5 w-5" />
               Inbox (0)
             </CardTitle>
-            <Button
-              size="sm"
-              variant="outline"
-              onClick={loadMessages}
-              disabled={isLoading}
-              className="flex items-center gap-2"
-            >
-              <RefreshCw className={`h-4 w-4 ${isLoading ? 'animate-spin' : ''}`} />
-              Refresh
-            </Button>
+            <div className="flex items-center gap-2">
+              {lastRefresh && (
+                <span className="text-xs text-muted-foreground">
+                  Auto-refresh: {lastRefresh.toLocaleTimeString()}
+                </span>
+              )}
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={loadMessages}
+                disabled={isLoading}
+                className="flex items-center gap-2"
+              >
+                <RefreshCw className={`h-4 w-4 ${isLoading ? 'animate-spin' : ''}`} />
+                Refresh
+              </Button>
+            </div>
           </div>
         </CardHeader>
         <CardContent className="flex flex-col items-center justify-center py-12">
@@ -102,16 +118,23 @@ export function MessageList({ address, messages, onMessageSelect, selectedMessag
             <Mail className="h-5 w-5" />
             Inbox ({messages.length})
           </CardTitle>
-          <Button
-            size="sm"
-            variant="outline"
-            onClick={loadMessages}
-            disabled={isLoading}
-            className="flex items-center gap-2"
-          >
-            <RefreshCw className={`h-4 w-4 ${isLoading ? 'animate-spin' : ''}`} />
-            Refresh
-          </Button>
+          <div className="flex items-center gap-2">
+            {lastRefresh && (
+              <span className="text-xs text-muted-foreground">
+                Auto-refresh: {lastRefresh.toLocaleTimeString()}
+              </span>
+            )}
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={loadMessages}
+              disabled={isLoading}
+              className="flex items-center gap-2"
+            >
+              <RefreshCw className={`h-4 w-4 ${isLoading ? 'animate-spin' : ''}`} />
+              Refresh
+            </Button>
+          </div>
         </div>
       </CardHeader>
       <CardContent className="p-0">
