@@ -30,6 +30,8 @@ inboxRoutes.get('/:address', async (req, res) => {
     }
 
     const result = await MessageService.getMessages(address, page, limit);
+    
+    logger.info(`Inbox request for ${address}: found ${result.messages.length} messages`);
 
     res.json({
       success: true,

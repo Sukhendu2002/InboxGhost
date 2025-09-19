@@ -56,14 +56,29 @@ export class ApiClient {
   }
 
   static async getMessages(address: string, page: number = 1, limit: number = 20): Promise<{ messages: MessageSummary[]; hasMore: boolean }> {
-    const response = await fetch(`${API_BASE_URL}/inbox/${encodeURIComponent(address)}?page=${page}&limit=${limit}`);
-    const result: APIResponse<{ messages: MessageSummary[]; hasMore: boolean }> = await response.json();
-    
-    if (!result.success) {
-      throw new Error(result.error || 'Failed to get messages');
-    }
+    try {
+      console.log(`Fetching messages for: ${address}`);
+      const response = await fetch(`${API_BASE_URL}/inbox/${encodeURIComponent(address)}?page=${page}&limit=${limit}`, {
+        mode: 'cors',
+        credentials: 'include',
+      });
 
-    return result.data!;
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+
+      const result: APIResponse<{ messages: MessageSummary[]; hasMore: boolean }> = await response.json();
+      console.log('API Response:', result);
+      
+      if (!result.success) {
+        throw new Error(result.error || 'Failed to get messages');
+      }
+
+      return result.data!;
+    } catch (error) {
+      console.error('getMessages error:', error);
+      throw error;
+    }
   }
 
   static async getMessage(address: string, messageId: string): Promise<EmailMessage> {
