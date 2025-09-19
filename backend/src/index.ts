@@ -8,8 +8,9 @@ import morgan from 'morgan';
 import { createClient } from 'redis';
 import { addressRoutes } from './routes/address';
 import { inboxRoutes } from './routes/inbox';
-import { healthRoutes } from './routes/health';
 import { testRoutes } from './routes/test';
+import { healthRoutes } from './routes/health';
+import { debugRoutes } from './routes/debug';
 import { setupWebSocket } from './services/websocket';
 import { logger } from './services/logger';
 import { SMTPReceiver } from './services/smtpReceiver';
@@ -58,6 +59,7 @@ app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 app.use('/api/v1/address', addressRoutes);
 app.use('/api/v1/inbox', inboxRoutes);
 app.use('/api/test', testRoutes);
+app.use('/api/debug', debugRoutes);
 app.use('/api', healthRoutes);
 
 // WebSocket setup

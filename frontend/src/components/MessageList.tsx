@@ -65,6 +65,24 @@ export function MessageList({ address, messages, onMessageSelect, selectedMessag
   if (messages.length === 0) {
     return (
       <Card className="w-full">
+        <CardHeader>
+          <div className="flex items-center justify-between">
+            <CardTitle className="flex items-center gap-2">
+              <Mail className="h-5 w-5" />
+              Inbox (0)
+            </CardTitle>
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={loadMessages}
+              disabled={isLoading}
+              className="flex items-center gap-2"
+            >
+              <RefreshCw className={`h-4 w-4 ${isLoading ? 'animate-spin' : ''}`} />
+              Refresh
+            </Button>
+          </div>
+        </CardHeader>
         <CardContent className="flex flex-col items-center justify-center py-12">
           <Inbox className="h-12 w-12 text-muted-foreground mb-4" />
           <h3 className="text-lg font-semibold mb-2">No messages yet</h3>

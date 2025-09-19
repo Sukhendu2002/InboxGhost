@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { persist } from 'zustand/middleware';
 import { MessageSummary, EmailMessage } from './types';
 
 interface InboxStore {
@@ -20,34 +21,45 @@ interface InboxStore {
   clearInbox: () => void;
 }
 
-export const useInboxStore = create<InboxStore>((set) => ({
-  currentAddress: null,
-  messages: [],
-  selectedMessage: null,
-  isLoading: false,
-  error: null,
-  isConnected: false,
+export const useInboxStore = create<InboxStore>()(
+  persist(
+    (set) => ({
+      currentAddress: null,
+      messages: [],
+      selectedMessage: null,
+      isLoading: false,
+      error: null,
+      isConnected: false,
 
-  setCurrentAddress: (address) => set({ currentAddress: address }),
-  
-  setMessages: (messages) => set({ messages }),
-  
-  addMessage: (message) => set((state) => ({
-    messages: [message, ...state.messages]
-  })),
-  
-  setSelectedMessage: (message) => set({ selectedMessage: message }),
-  
-  setLoading: (loading) => set({ isLoading: loading }),
-  
-  setError: (error) => set({ error }),
-  
-  setConnected: (connected) => set({ isConnected: connected }),
-  
-  clearInbox: () => set({
-    currentAddress: null,
-    messages: [],
-    selectedMessage: null,
-    error: null
-  })
-}));
+      setCurrentAddress: (address) => set({ currentAddress: address }),
+      
+      setMessages: (messages) => set({ messages }),
+      
+      addMessage: (message) => set((state) => ({
+        messages: [message, ...state.messages]
+      })),
+      
+      setSelectedMessage: (message) => set({ selectedMessage: message }),
+      
+      setLoading: (loading) => set({ isLoading: loading }),
+      
+      setError: (error) => set({ error }),
+      
+      setConnected: (connected) => set({ isConnected: connected }),
+      
+      clearInbox: () => set({
+        currentAddress: null,
+        messages: [],
+        selectedMessage: null,
+        error: null
+      })
+    }),
+    {
+      name: 'inbox-storage',
+      partialize: (state) => ({ 
+        currentAddress: state.currentAddress,
+        messages: state.messages 
+      }),
+    }
+  )
+);
