@@ -39,7 +39,12 @@ export class EmailPoller {
   }
 
   private connectAndPoll() {
-    if (!this.imap) return;
+    if (!this.imap) {
+      logger.error('IMAP client not initialized');
+      return;
+    }
+
+    logger.info('Attempting IMAP connection to imap.hostinger.com:993');
 
     this.imap.once('ready', () => {
       logger.info('IMAP connection ready');
@@ -48,11 +53,20 @@ export class EmailPoller {
 
     this.imap.once('error', (err: any) => {
       logger.error('IMAP connection error:', err);
+      logger.error('Will retry connection in 60 seconds');
       // Retry connection after 60 seconds
       setTimeout(() => this.connectAndPoll(), 60000);
     });
 
-    this.imap.connect();
+    this.imap.once('end', () => {
+      logger.warn('IMAP connection ended');
+    });
+
+    try {
+      this.imap.connect();
+    } catch (error) {
+      logger.error('Failed to initiate IMAP connection:', error);
+    }
   }
 
   private openInbox() {
