@@ -20,7 +20,7 @@ services:
     environment:
       - NODE_ENV=production
       - REDIS_URL=redis://redis:6379
-      - FRONTEND_URL=https://inbox-ghost.vercel.app/
+      - FRONTEND_URL=https://inboxghost.email
       - EMAIL_DOMAIN=inboxghost.email
       - PORT=3001
       - SMTP_PORT=2527

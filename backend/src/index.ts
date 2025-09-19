@@ -22,7 +22,9 @@ const io = new Server(server, {
   cors: {
     origin: [
       process.env.FRONTEND_URL || "http://localhost:3000",
-      "https://your-vercel-app.vercel.app",
+      "https://inboxghost.email",
+      "https://www.inboxghost.email",
+      "https://inbox-ghost.vercel.app",
       /\.vercel\.app$/,
       "http://localhost:3000",
       "http://127.0.0.1:3000"
@@ -42,7 +44,9 @@ app.use(helmet());
 app.use(cors({
   origin: [
     process.env.FRONTEND_URL || "http://localhost:3000",
-    "https://your-vercel-app.vercel.app",
+    "https://inboxghost.email",
+    "https://www.inboxghost.email",
+    "https://inbox-ghost.vercel.app",
     /\.vercel\.app$/,
     "http://localhost:3000",
     "http://127.0.0.1:3000"
