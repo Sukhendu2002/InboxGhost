@@ -13,6 +13,7 @@ import { testRoutes } from './routes/test';
 import { setupWebSocket } from './services/websocket';
 import { logger } from './services/logger';
 import { SMTPReceiver } from './services/smtpReceiver';
+import { EmailPoller } from './services/emailPoller';
 
 const app = express();
 const server = createServer(app);
@@ -72,10 +73,15 @@ async function startServer() {
     await redisClient.connect();
     logger.info('Connected to Redis');
 
-    // Start SMTP receiver
+    // Start SMTP receiver (for direct SMTP if port 25 is available)
     const smtpReceiver = new SMTPReceiver();
     smtpReceiver.start(2527);
     logger.info('SMTP receiver started on port 2527');
+
+    // Start email poller for Hostinger
+    const emailPoller = new EmailPoller();
+    emailPoller.start();
+    logger.info('Email poller started for Hostinger');
 
     // Start server
     server.listen(PORT, () => {

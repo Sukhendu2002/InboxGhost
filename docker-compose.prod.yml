@@ -20,11 +20,13 @@ services:
     environment:
       - NODE_ENV=production
       - REDIS_URL=redis://redis:6379
-      - FRONTEND_URL=https://inboxghost.email
+      - FRONTEND_URL=https://your-vercel-app.vercel.app
       - EMAIL_DOMAIN=inboxghost.email
       - PORT=3001
       - SMTP_PORT=2527
       - LOG_LEVEL=info
+      - HOSTINGER_EMAIL=${HOSTINGER_EMAIL}
+      - HOSTINGER_PASSWORD=${HOSTINGER_PASSWORD}
     volumes:
       - ./backend/logs:/app/logs
     depends_on:
