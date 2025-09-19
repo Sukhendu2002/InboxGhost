@@ -4,7 +4,7 @@ import { useEffect, useCallback } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Inbox, Mail, Paperclip, Trash2, Clock } from 'lucide-react';
+import { Inbox, Mail, Paperclip, Trash2, Clock, RefreshCw } from 'lucide-react';
 import { MessageSummary } from '@/lib/types';
 import { useInboxStore } from '@/lib/store';
 import { ApiClient } from '@/lib/api';
@@ -18,7 +18,7 @@ interface MessageListProps {
 }
 
 export function MessageList({ address, messages, onMessageSelect, selectedMessageId }: MessageListProps) {
-  const { setMessages, setLoading, setError } = useInboxStore();
+  const { setMessages, setLoading, setError, isLoading } = useInboxStore();
 
   const loadMessages = useCallback(async () => {
     setLoading(true);
@@ -79,10 +79,22 @@ export function MessageList({ address, messages, onMessageSelect, selectedMessag
   return (
     <Card className="w-full">
       <CardHeader>
-        <CardTitle className="flex items-center gap-2">
-          <Mail className="h-5 w-5" />
-          Inbox ({messages.length})
-        </CardTitle>
+        <div className="flex items-center justify-between">
+          <CardTitle className="flex items-center gap-2">
+            <Mail className="h-5 w-5" />
+            Inbox ({messages.length})
+          </CardTitle>
+          <Button
+            size="sm"
+            variant="outline"
+            onClick={loadMessages}
+            disabled={isLoading}
+            className="flex items-center gap-2"
+          >
+            <RefreshCw className={`h-4 w-4 ${isLoading ? 'animate-spin' : ''}`} />
+            Refresh
+          </Button>
+        </div>
       </CardHeader>
       <CardContent className="p-0">
         <div className="divide-y">

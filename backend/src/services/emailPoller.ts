@@ -27,10 +27,13 @@ export class EmailPoller {
   async start() {
     if (!process.env.HOSTINGER_EMAIL || !process.env.HOSTINGER_PASSWORD) {
       logger.warn('Hostinger credentials not configured, skipping email polling');
+      logger.warn(`HOSTINGER_EMAIL: ${process.env.HOSTINGER_EMAIL ? 'SET' : 'NOT SET'}`);
+      logger.warn(`HOSTINGER_PASSWORD: ${process.env.HOSTINGER_PASSWORD ? 'SET' : 'NOT SET'}`);
       return;
     }
 
     logger.info('Starting email poller...');
+    logger.info(`IMAP Config: ${process.env.HOSTINGER_EMAIL} -> imap.hostinger.com:993`);
     this.isRunning = true;
     this.connectAndPoll();
   }
