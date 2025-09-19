@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { EmailGenerator } from '@/components/EmailGenerator';
 import { MessageList } from '@/components/MessageList';
 import { MessageViewer } from '@/components/MessageViewer';
+import { StructuredData } from '@/components/StructuredData';
 import { Badge } from '@/components/ui/badge';
 import { Ghost, Wifi, WifiOff } from 'lucide-react';
 import { useInboxStore } from '@/lib/store';
@@ -82,8 +83,10 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background to-muted/20">
-      <div className="container mx-auto px-4 py-8">
+    <>
+      <StructuredData />
+      <div className="min-h-screen bg-gradient-to-br from-background to-muted/20">
+        <div className="container mx-auto px-4 py-8">
         {/* Header */}
         <div className="text-center mb-8">
           <div className="flex items-center justify-center gap-3 mb-4">
@@ -91,8 +94,22 @@ export default function Home() {
             <h1 className="text-4xl font-bold">InboxGhost</h1>
           </div>
           <p className="text-xl text-muted-foreground mb-4">
-            Privacy-focused disposable email service
+            Free temporary email addresses for privacy protection
           </p>
+          <div className="max-w-4xl mx-auto text-center mb-8">
+            <h2 className="text-lg font-semibold mb-2">Why Use InboxGhost?</h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-muted-foreground">
+              <div>
+                <strong>🛡️ Privacy Protection:</strong> Keep your real email safe from spam and data breaches
+              </div>
+              <div>
+                <strong>⚡ Instant Generation:</strong> Create temporary email addresses in seconds
+              </div>
+              <div>
+                <strong>🔄 Auto-Expiring:</strong> Messages automatically delete after expiration
+              </div>
+            </div>
+          </div>
           <div className="flex items-center justify-center gap-4">
             <Badge variant={isConnected ? "default" : "destructive"} className="flex items-center gap-1">
               {isConnected ? <Wifi className="h-3 w-3" /> : <WifiOff className="h-3 w-3" />}
@@ -147,7 +164,8 @@ export default function Home() {
             No registration required. Messages auto-expire.
           </p>
         </footer>
+        </div>
       </div>
-    </div>
+    </>
   );
 }
