@@ -53,7 +53,7 @@ export default function TermsPage() {
 
           <h3>Disclaimer</h3>
           <p>
-            InboxGhost is provided "as is" without warranties. We are not responsible for 
+            InboxGhost is provided &quot;as is&quot; without warranties. We are not responsible for 
             lost messages or service interruptions. Use at your own risk.
           </p>
 

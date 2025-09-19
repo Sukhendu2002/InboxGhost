@@ -27,7 +27,7 @@ export default function AboutPage() {
         <div className="mb-12">
           <h3 className="text-2xl font-semibold mb-4 text-center">Our Mission</h3>
           <p className="text-lg text-muted-foreground text-center max-w-3xl mx-auto">
-            In today's digital world, your email address is constantly requested by websites, services, 
+            In today&apos;s digital world, your email address is constantly requested by websites, services, 
             and apps. InboxGhost provides a shield for your real email, giving you temporary addresses 
             that protect your privacy and keep your inbox clean.
           </p>
