@@ -4,21 +4,32 @@ const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001/a
 
 export class ApiClient {
   static async generateAddress(ttl?: number, customAlias?: string): Promise<{ address: string; expiresAt: string }> {
-    const response = await fetch(`${API_BASE_URL}/address`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({ ttl, customAlias }),
-    });
+    try {
+      const response = await fetch(`${API_BASE_URL}/address`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ ttl, customAlias }),
+        mode: 'cors',
+        credentials: 'include',
+      });
 
-    const result: APIResponse<{ address: string; expiresAt: string }> = await response.json();
-    
-    if (!result.success) {
-      throw new Error(result.error || 'Failed to generate address');
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+
+      const result: APIResponse<{ address: string; expiresAt: string }> = await response.json();
+      
+      if (!result.success) {
+        throw new Error(result.error || 'Failed to generate address');
+      }
+
+      return result.data!;
+    } catch (error) {
+      console.error('API Error:', error);
+      throw new Error(`Failed to generate address: ${error instanceof Error ? error.message : 'Unknown error'}`);
     }
-
-    return result.data!;
   }
 
   static async getAddressInfo(address: string): Promise<AddressMetadata> {
