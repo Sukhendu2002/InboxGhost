@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import Link from 'next/link';
 import { EmailGenerator } from '@/components/EmailGenerator';
 import { MessageList } from '@/components/MessageList';
 import { MessageViewer } from '@/components/MessageViewer';
@@ -158,10 +159,24 @@ export default function Home() {
 
         {/* Footer */}
         <footer className="mt-16 pt-8 border-t text-center text-sm text-muted-foreground">
-          <p>
+          <p className="mb-4">
             InboxGhost - Temporary email addresses that protect your privacy.
             <br />
             No registration required. Messages auto-expire.
+          </p>
+          <div className="flex justify-center gap-6 mb-4">
+            <Link href="/about" className="hover:text-primary transition-colors">
+              About
+            </Link>
+            <Link href="/privacy" className="hover:text-primary transition-colors">
+              Privacy Policy
+            </Link>
+            <Link href="/terms" className="hover:text-primary transition-colors">
+              Terms of Service
+            </Link>
+          </div>
+          <p className="text-xs">
+            © 2025 InboxGhost. All rights reserved.
           </p>
         </footer>
         </div>
