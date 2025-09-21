@@ -198,7 +198,7 @@ export default function Home() {
                 <div className="text-4xl mb-4">🔄</div>
                 <h3 className="text-xl font-semibold mb-3">Auto-Expiring</h3>
                 <p className="text-muted-foreground">
-                  Messages automatically expire after a set time, ensuring your temporary inbox stays clean and your data doesn't persist longer than needed.
+                  Messages automatically expire after a set time, ensuring your temporary inbox stays clean and your data doesn&apos;t persist longer than needed.
                 </p>
               </div>
             </div>
@@ -209,7 +209,7 @@ export default function Home() {
             <div className="prose prose-neutral dark:prose-invert max-w-none">
               <h3 className="text-2xl font-bold mb-4">What is a Temporary Email Service?</h3>
               <p className="text-muted-foreground mb-6">
-                A temporary email service, also known as disposable email, fake email, or temp mail, provides you with a temporary email address that you can use instead of your real email address. These disposable email addresses are perfect for situations where you need an email address but don't want to use your personal one.
+                A temporary email service, also known as disposable email, fake email, or temp mail, provides you with a temporary email address that you can use instead of your real email address. These disposable email addresses are perfect for situations where you need an email address but don&apos;t want to use your personal one.
               </p>
 
               <h3 className="text-2xl font-bold mb-4">Common Use Cases for Disposable Email</h3>
@@ -235,7 +235,7 @@ export default function Home() {
                 <div>
                   <h4 className="text-lg font-semibold mb-2">🛒 Online Shopping</h4>
                   <p className="text-muted-foreground text-sm">
-                    Use for one-time purchases or when you're unsure about a website's trustworthiness and privacy practices.
+                    Use for one-time purchases or when you&apos;re unsure about a website&apos;s trustworthiness and privacy practices.
                   </p>
                 </div>
               </div>
@@ -276,7 +276,7 @@ export default function Home() {
 
               <h3 className="text-2xl font-bold mb-4">Privacy and Security</h3>
               <p className="text-muted-foreground mb-4">
-                Your privacy is our top priority. InboxGhost operates with a privacy-first approach, ensuring that your temporary email usage cannot be traced back to you. We don't store personal information, track users, or sell data to third parties. All temporary email addresses and their messages are automatically deleted after expiration.
+                Your privacy is our top priority. InboxGhost operates with a privacy-first approach, ensuring that your temporary email usage cannot be traced back to you. We don&apos;t store personal information, track users, or sell data to third parties. All temporary email addresses and their messages are automatically deleted after expiration.
               </p>
 
               <div className="bg-muted/50 p-6 rounded-lg">

@@ -19,7 +19,6 @@ interface MessageListProps {
 
 export function MessageList({ address, messages, onMessageSelect, selectedMessageId }: MessageListProps) {
   const { setMessages, setLoading, setError, isLoading } = useInboxStore();
-  const [lastRefresh, setLastRefresh] = useState<Date | null>(null);
   const [countdown, setCountdown] = useState<number>(10);
 
   const loadMessages = useCallback(async () => {
@@ -27,7 +26,6 @@ export function MessageList({ address, messages, onMessageSelect, selectedMessag
     try {
       const result = await ApiClient.getMessages(address);
       setMessages(result.messages);
-      setLastRefresh(new Date());
       setCountdown(10); // Reset countdown after manual or automatic refresh
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to load messages');
