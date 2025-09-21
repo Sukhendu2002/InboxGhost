@@ -23,12 +23,8 @@ export function EmailGenerator({ onAddressGenerated, currentAddress: propCurrent
 
   // Sync with props when they change
   useEffect(() => {
-    if (propCurrentAddress) {
-      setCurrentAddress(propCurrentAddress);
-    }
-    if (propExpiresAt) {
-      setExpiresAt(propExpiresAt);
-    }
+    setCurrentAddress(propCurrentAddress || null);
+    setExpiresAt(propExpiresAt || null);
   }, [propCurrentAddress, propExpiresAt]);
 
   const generateAddress = async () => {

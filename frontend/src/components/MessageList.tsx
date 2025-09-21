@@ -20,6 +20,7 @@ interface MessageListProps {
 export function MessageList({ address, messages, onMessageSelect, selectedMessageId }: MessageListProps) {
   const { setMessages, setLoading, setError, isLoading } = useInboxStore();
   const [lastRefresh, setLastRefresh] = useState<Date | null>(null);
+  const [countdown, setCountdown] = useState<number>(10);
 
   const loadMessages = useCallback(async () => {
     setLoading(true);
@@ -27,6 +28,7 @@ export function MessageList({ address, messages, onMessageSelect, selectedMessag
       const result = await ApiClient.getMessages(address);
       setMessages(result.messages);
       setLastRefresh(new Date());
+      setCountdown(10); // Reset countdown after manual or automatic refresh
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to load messages');
       toast.error('Failed to load messages');
@@ -61,13 +63,20 @@ export function MessageList({ address, messages, onMessageSelect, selectedMessag
   useEffect(() => {
     if (address) {
       loadMessages();
+      setCountdown(10);
       
-      // Set up auto-refresh every 10 seconds
-      const interval = setInterval(() => {
-        loadMessages();
-      }, 10000);
+      // Set up countdown timer that updates every second
+      const countdownInterval = setInterval(() => {
+        setCountdown((prev) => {
+          if (prev <= 1) {
+            loadMessages();
+            return 10;
+          }
+          return prev - 1;
+        });
+      }, 1000);
       
-      return () => clearInterval(interval);
+      return () => clearInterval(countdownInterval);
     }
   }, [address, loadMessages]);
 
@@ -81,11 +90,9 @@ export function MessageList({ address, messages, onMessageSelect, selectedMessag
               Inbox (0)
             </CardTitle>
             <div className="flex items-center gap-2">
-              {lastRefresh && (
-                <span className="text-xs text-muted-foreground">
-                  Auto-refresh: {lastRefresh.toLocaleTimeString()}
-                </span>
-              )}
+              <span className="text-xs text-muted-foreground">
+                Auto-refresh: {countdown}s
+              </span>
               <Button
                 size="sm"
                 variant="outline"
@@ -119,11 +126,9 @@ export function MessageList({ address, messages, onMessageSelect, selectedMessag
             Inbox ({messages.length})
           </CardTitle>
           <div className="flex items-center gap-2">
-            {lastRefresh && (
-              <span className="text-xs text-muted-foreground">
-                Auto-refresh: {lastRefresh.toLocaleTimeString()}
-              </span>
-            )}
+            <span className="text-xs text-muted-foreground">
+              Auto-refresh: {countdown}s
+            </span>
             <Button
               size="sm"
               variant="outline"

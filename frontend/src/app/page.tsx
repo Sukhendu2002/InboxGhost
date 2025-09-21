@@ -17,15 +17,23 @@ export default function Home() {
   const [selectedMessageId, setSelectedMessageId] = useState<string | null>(null);
   const { 
     currentAddress, 
+    currentAddressExpiresAt,
     messages, 
     isConnected, 
     setCurrentAddress, 
     addMessage, 
     setConnected,
-    clearInbox 
+    clearInbox,
+    isAddressExpired
   } = useInboxStore();
 
   useEffect(() => {
+    // Check if stored address has expired
+    if (currentAddress && isAddressExpired()) {
+      toast.error('Your email address has expired');
+      clearInbox();
+    }
+
     // Initialize WebSocket connection
     wsManager.connect();
     
@@ -44,7 +52,7 @@ export default function Home() {
       wsManager.offConnectionChange(handleConnectionChange);
       wsManager.disconnect();
     };
-  }, [setConnected]);
+  }, [setConnected, currentAddress, isAddressExpired, clearInbox]);
 
   useEffect(() => {
     if (currentAddress) {
@@ -74,8 +82,8 @@ export default function Home() {
     }
   }, [currentAddress, addMessage, setConnected, clearInbox]);
 
-  const handleAddressGenerated = (address: string) => {
-    setCurrentAddress(address);
+  const handleAddressGenerated = (address: string, expiresAt: string) => {
+    setCurrentAddress(address, expiresAt);
     setSelectedMessageId(null);
   };
 
@@ -125,6 +133,7 @@ export default function Home() {
           <EmailGenerator 
             onAddressGenerated={handleAddressGenerated}
             currentAddress={currentAddress}
+            expiresAt={currentAddressExpiresAt}
           />
 
           {/* Inbox Section */}
