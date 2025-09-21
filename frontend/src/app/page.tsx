@@ -95,32 +95,32 @@ export default function Home() {
     <>
       <StructuredData />
       <div className="min-h-screen bg-gradient-to-br from-background to-muted/20">
-        <div className="container mx-auto px-4 py-8">
+        <div className="container mx-auto px-4 py-4 sm:py-8">
         {/* Header */}
-        <div className="text-center mb-8">
-          <div className="flex items-center justify-center gap-3 mb-4">
-            <Ghost className="h-8 w-8 text-primary" />
-            <h1 className="text-4xl font-bold">InboxGhost</h1>
+        <div className="text-center mb-6 sm:mb-8">
+          <div className="flex items-center justify-center gap-2 sm:gap-3 mb-3 sm:mb-4">
+            <Ghost className="h-6 w-6 sm:h-8 sm:w-8 text-primary" />
+            <h1 className="text-2xl sm:text-4xl font-bold">InboxGhost</h1>
           </div>
-          <p className="text-xl text-muted-foreground mb-4">
+          <p className="text-base sm:text-xl text-muted-foreground mb-4 px-2">
             Free temporary email addresses for privacy protection
           </p>
-          <div className="max-w-4xl mx-auto text-center mb-8">
-            <h2 className="text-lg font-semibold mb-2">Why Use InboxGhost?</h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-muted-foreground">
-              <div>
+          <div className="max-w-4xl mx-auto text-center mb-6 sm:mb-8">
+            <h2 className="text-base sm:text-lg font-semibold mb-3 sm:mb-2">Why Use InboxGhost?</h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4 text-xs sm:text-sm text-muted-foreground px-2">
+              <div className="p-3 sm:p-0">
                 <strong>🛡️ Privacy Protection:</strong> Keep your real email safe from spam and data breaches
               </div>
-              <div>
+              <div className="p-3 sm:p-0">
                 <strong>⚡ Instant Generation:</strong> Create temporary email addresses in seconds
               </div>
-              <div>
+              <div className="p-3 sm:p-0 sm:col-span-2 md:col-span-1">
                 <strong>🔄 Auto-Expiring:</strong> Messages automatically delete after expiration
               </div>
             </div>
           </div>
           <div className="flex items-center justify-center gap-4">
-            <Badge variant={isConnected ? "default" : "destructive"} className="flex items-center gap-1">
+            <Badge variant={isConnected ? "default" : "destructive"} className="flex items-center gap-1 text-xs sm:text-sm">
               {isConnected ? <Wifi className="h-3 w-3" /> : <WifiOff className="h-3 w-3" />}
               {isConnected ? 'Connected' : 'Disconnected'}
             </Badge>
@@ -128,7 +128,7 @@ export default function Home() {
         </div>
 
         {/* Main Content */}
-        <div className="space-y-8">
+        <div className="space-y-6 sm:space-y-8">
           {/* Email Generator */}
           <EmailGenerator 
             onAddressGenerated={handleAddressGenerated}
@@ -138,9 +138,9 @@ export default function Home() {
 
           {/* Inbox Section */}
           {currentAddress && (
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 xl:grid-cols-2 gap-4 sm:gap-6">
               {/* Message List */}
-              <div className="space-y-4">
+              <div className="space-y-4 order-1">
                 <MessageList
                   address={currentAddress}
                   messages={messages}
@@ -150,15 +150,17 @@ export default function Home() {
               </div>
 
               {/* Message Viewer */}
-              <div className="space-y-4">
+              <div className="space-y-4 order-2">
                 {selectedMessageId ? (
                   <MessageViewer
                     address={currentAddress}
                     messageId={selectedMessageId}
                   />
                 ) : (
-                  <div className="flex items-center justify-center h-64 border-2 border-dashed border-muted rounded-lg">
-                    <p className="text-muted-foreground">Select a message to view its content</p>
+                  <div className="flex items-center justify-center h-48 sm:h-64 border-2 border-dashed border-muted rounded-lg">
+                    <p className="text-muted-foreground text-center text-sm sm:text-base px-4">
+                      {messages.length > 0 ? 'Select a message to view its content' : 'Messages will appear here when received'}
+                    </p>
                   </div>
                 )}
               </div>
@@ -167,37 +169,37 @@ export default function Home() {
         </div>
 
         {/* SEO Information Content */}
-        <div className="mt-16 space-y-12">
+        <div className="mt-12 sm:mt-16 space-y-8 sm:space-y-12">
           {/* Main Information Section */}
-          <div className="max-w-4xl mx-auto">
-            <div className="text-center mb-8">
-              <h2 className="text-3xl font-bold mb-4">Why Use Temporary Email Addresses?</h2>
-              <p className="text-lg text-muted-foreground">
+          <div className="max-w-4xl mx-auto px-2 sm:px-4">
+            <div className="text-center mb-6 sm:mb-8">
+              <h2 className="text-2xl sm:text-3xl font-bold mb-3 sm:mb-4">Why Use Temporary Email Addresses?</h2>
+              <p className="text-base sm:text-lg text-muted-foreground px-2">
                 Protect your privacy and keep your primary inbox clean with disposable email addresses
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
-              <div className="text-center p-6 rounded-lg bg-muted/30">
-                <div className="text-4xl mb-4">🛡️</div>
-                <h3 className="text-xl font-semibold mb-3">Privacy Protection</h3>
-                <p className="text-muted-foreground">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8 mb-8 sm:mb-12">
+              <div className="text-center p-4 sm:p-6 rounded-lg bg-muted/30">
+                <div className="text-3xl sm:text-4xl mb-3 sm:mb-4">🛡️</div>
+                <h3 className="text-lg sm:text-xl font-semibold mb-2 sm:mb-3">Privacy Protection</h3>
+                <p className="text-muted-foreground text-sm sm:text-base">
                   Keep your real email address private when signing up for services, newsletters, or online accounts. Prevent spam and protect your personal information from data breaches.
                 </p>
               </div>
 
-              <div className="text-center p-6 rounded-lg bg-muted/30">
-                <div className="text-4xl mb-4">⚡</div>
-                <h3 className="text-xl font-semibold mb-3">Instant Generation</h3>
-                <p className="text-muted-foreground">
+              <div className="text-center p-4 sm:p-6 rounded-lg bg-muted/30">
+                <div className="text-3xl sm:text-4xl mb-3 sm:mb-4">⚡</div>
+                <h3 className="text-lg sm:text-xl font-semibold mb-2 sm:mb-3">Instant Generation</h3>
+                <p className="text-muted-foreground text-sm sm:text-base">
                   Generate unlimited temporary email addresses instantly without registration. Perfect for one-time signups, email verification, and testing purposes.
                 </p>
               </div>
 
-              <div className="text-center p-6 rounded-lg bg-muted/30">
-                <div className="text-4xl mb-4">🔄</div>
-                <h3 className="text-xl font-semibold mb-3">Auto-Expiring</h3>
-                <p className="text-muted-foreground">
+              <div className="text-center p-4 sm:p-6 rounded-lg bg-muted/30">
+                <div className="text-3xl sm:text-4xl mb-3 sm:mb-4">🔄</div>
+                <h3 className="text-lg sm:text-xl font-semibold mb-2 sm:mb-3">Auto-Expiring</h3>
+                <p className="text-muted-foreground text-sm sm:text-base">
                   Messages automatically expire after a set time, ensuring your temporary inbox stays clean and your data doesn&apos;t persist longer than needed.
                 </p>
               </div>
@@ -205,43 +207,43 @@ export default function Home() {
           </div>
 
           {/* Detailed Information */}
-          <div className="max-w-4xl mx-auto space-y-8">
+          <div className="max-w-4xl mx-auto space-y-6 sm:space-y-8 px-2 sm:px-4">
             <div className="prose prose-neutral dark:prose-invert max-w-none">
-              <h3 className="text-2xl font-bold mb-4">What is a Temporary Email Service?</h3>
-              <p className="text-muted-foreground mb-6">
+              <h3 className="text-xl sm:text-2xl font-bold mb-3 sm:mb-4">What is a Temporary Email Service?</h3>
+              <p className="text-muted-foreground mb-4 sm:mb-6 text-sm sm:text-base">
                 A temporary email service, also known as disposable email, fake email, or temp mail, provides you with a temporary email address that you can use instead of your real email address. These disposable email addresses are perfect for situations where you need an email address but don&apos;t want to use your personal one.
               </p>
 
-              <h3 className="text-2xl font-bold mb-4">Common Use Cases for Disposable Email</h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-                <div>
-                  <h4 className="text-lg font-semibold mb-2">🔐 Account Verification</h4>
-                  <p className="text-muted-foreground text-sm">
+              <h3 className="text-xl sm:text-2xl font-bold mb-3 sm:mb-4">Common Use Cases for Disposable Email</h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 mb-6 sm:mb-8">
+                <div className="p-3 sm:p-0">
+                  <h4 className="text-base sm:text-lg font-semibold mb-2">🔐 Account Verification</h4>
+                  <p className="text-muted-foreground text-xs sm:text-sm">
                     Use temporary emails for account verification when signing up for new services, social media platforms, or online tools.
                   </p>
                 </div>
-                <div>
-                  <h4 className="text-lg font-semibold mb-2">📧 Newsletter Subscriptions</h4>
-                  <p className="text-muted-foreground text-sm">
+                <div className="p-3 sm:p-0">
+                  <h4 className="text-base sm:text-lg font-semibold mb-2">📧 Newsletter Subscriptions</h4>
+                  <p className="text-muted-foreground text-xs sm:text-sm">
                     Subscribe to newsletters or promotional emails without cluttering your primary inbox or risking spam.
                   </p>
                 </div>
-                <div>
-                  <h4 className="text-lg font-semibold mb-2">🧪 Testing & Development</h4>
-                  <p className="text-muted-foreground text-sm">
+                <div className="p-3 sm:p-0">
+                  <h4 className="text-base sm:text-lg font-semibold mb-2">🧪 Testing & Development</h4>
+                  <p className="text-muted-foreground text-xs sm:text-sm">
                     Perfect for developers testing email functionality, form submissions, or automated email workflows.
                   </p>
                 </div>
-                <div>
-                  <h4 className="text-lg font-semibold mb-2">🛒 Online Shopping</h4>
-                  <p className="text-muted-foreground text-sm">
+                <div className="p-3 sm:p-0">
+                  <h4 className="text-base sm:text-lg font-semibold mb-2">🛒 Online Shopping</h4>
+                  <p className="text-muted-foreground text-xs sm:text-sm">
                     Use for one-time purchases or when you&apos;re unsure about a website&apos;s trustworthiness and privacy practices.
                   </p>
                 </div>
               </div>
 
-              <h3 className="text-2xl font-bold mb-4">Benefits of Using InboxGhost</h3>
-              <div className="space-y-4 mb-8">
+              <h3 className="text-xl sm:text-2xl font-bold mb-3 sm:mb-4">Benefits of Using InboxGhost</h3>
+              <div className="space-y-3 sm:space-y-4 mb-6 sm:mb-8">
                 <div className="flex items-start gap-3">
                   <div className="text-green-500 mt-1">✓</div>
                   <div>
@@ -293,9 +295,9 @@ export default function Home() {
           </div>
 
           {/* FAQ Section */}
-          <div className="max-w-4xl mx-auto">
-            <h3 className="text-2xl font-bold text-center mb-8">Frequently Asked Questions</h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="max-w-4xl mx-auto px-2 sm:px-4">
+            <h3 className="text-xl sm:text-2xl font-bold text-center mb-6 sm:mb-8">Frequently Asked Questions</h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
               <div className="space-y-4">
                 <div>
                   <h4 className="font-semibold mb-2">How long do temporary emails last?</h4>
@@ -341,20 +343,20 @@ export default function Home() {
         </div>
 
         {/* Footer */}
-        <footer className="mt-16 pt-8 border-t text-center text-sm text-muted-foreground">
-          <p className="mb-4">
+        <footer className="mt-12 sm:mt-16 pt-6 sm:pt-8 border-t text-center text-sm text-muted-foreground px-4">
+          <p className="mb-4 text-xs sm:text-sm">
             InboxGhost - Temporary email addresses that protect your privacy.
             <br />
             No registration required. Messages auto-expire.
           </p>
-          <div className="flex justify-center gap-6 mb-4">
-            <Link href="/about" className="hover:text-primary transition-colors">
+          <div className="flex flex-col sm:flex-row justify-center gap-3 sm:gap-6 mb-4">
+            <Link href="/about" className="hover:text-primary transition-colors text-xs sm:text-sm">
               About
             </Link>
-            <Link href="/privacy" className="hover:text-primary transition-colors">
+            <Link href="/privacy" className="hover:text-primary transition-colors text-xs sm:text-sm">
               Privacy Policy
             </Link>
-            <Link href="/terms" className="hover:text-primary transition-colors">
+            <Link href="/terms" className="hover:text-primary transition-colors text-xs sm:text-sm">
               Terms of Service
             </Link>
           </div>

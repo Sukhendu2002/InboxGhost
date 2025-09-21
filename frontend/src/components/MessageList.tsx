@@ -81,13 +81,13 @@ export function MessageList({ address, messages, onMessageSelect, selectedMessag
   if (messages.length === 0) {
     return (
       <Card className="w-full">
-        <CardHeader>
-          <div className="flex items-center justify-between">
-            <CardTitle className="flex items-center gap-2">
-              <Mail className="h-5 w-5" />
+        <CardHeader className="pb-3 sm:pb-6">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-2">
+            <CardTitle className="flex items-center gap-2 text-lg sm:text-xl">
+              <Mail className="h-4 w-4 sm:h-5 sm:w-5" />
               Inbox (0)
             </CardTitle>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center justify-between sm:justify-end gap-2">
               <span className="text-xs text-muted-foreground">
                 Auto-refresh: {countdown}s
               </span>
@@ -96,10 +96,10 @@ export function MessageList({ address, messages, onMessageSelect, selectedMessag
                 variant="outline"
                 onClick={loadMessages}
                 disabled={isLoading}
-                className="flex items-center gap-2"
+                className="flex items-center gap-1 sm:gap-2 text-xs sm:text-sm"
               >
-                <RefreshCw className={`h-4 w-4 ${isLoading ? 'animate-spin' : ''}`} />
-                Refresh
+                <RefreshCw className={`h-3 w-3 sm:h-4 sm:w-4 ${isLoading ? 'animate-spin' : ''}`} />
+                <span className="hidden sm:inline">Refresh</span>
               </Button>
             </div>
           </div>
@@ -117,13 +117,13 @@ export function MessageList({ address, messages, onMessageSelect, selectedMessag
 
   return (
     <Card className="w-full">
-      <CardHeader>
-        <div className="flex items-center justify-between">
-          <CardTitle className="flex items-center gap-2">
-            <Mail className="h-5 w-5" />
+      <CardHeader className="pb-3 sm:pb-6">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-2">
+          <CardTitle className="flex items-center gap-2 text-lg sm:text-xl">
+            <Mail className="h-4 w-4 sm:h-5 sm:w-5" />
             Inbox ({messages.length})
           </CardTitle>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center justify-between sm:justify-end gap-2">
             <span className="text-xs text-muted-foreground">
               Auto-refresh: {countdown}s
             </span>
@@ -132,10 +132,10 @@ export function MessageList({ address, messages, onMessageSelect, selectedMessag
               variant="outline"
               onClick={loadMessages}
               disabled={isLoading}
-              className="flex items-center gap-2"
+              className="flex items-center gap-1 sm:gap-2 text-xs sm:text-sm"
             >
-              <RefreshCw className={`h-4 w-4 ${isLoading ? 'animate-spin' : ''}`} />
-              Refresh
+              <RefreshCw className={`h-3 w-3 sm:h-4 sm:w-4 ${isLoading ? 'animate-spin' : ''}`} />
+              <span className="hidden sm:inline">Refresh</span>
             </Button>
           </div>
         </div>
@@ -145,22 +145,22 @@ export function MessageList({ address, messages, onMessageSelect, selectedMessag
           {messages.map((message) => (
             <div
               key={message.id}
-              className={`p-4 cursor-pointer hover:bg-muted/50 transition-colors ${
+              className={`p-3 sm:p-4 cursor-pointer hover:bg-muted/50 transition-colors ${
                 selectedMessageId === message.id ? 'bg-muted' : ''
               }`}
               onClick={() => onMessageSelect(message.id)}
             >
-              <div className="flex items-start justify-between gap-3">
+              <div className="flex items-start justify-between gap-2 sm:gap-3">
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 mb-1">
-                    <span className="font-medium text-sm truncate">
+                    <span className="font-medium text-xs sm:text-sm truncate">
                       {message.from}
                     </span>
                     {message.hasAttachments && (
-                      <Paperclip className="h-3 w-3 text-muted-foreground" />
+                      <Paperclip className="h-3 w-3 text-muted-foreground shrink-0" />
                     )}
                   </div>
-                  <h4 className="font-medium truncate mb-1">
+                  <h4 className="font-medium text-sm sm:text-base truncate mb-2">
                     {message.subject || '(No subject)'}
                   </h4>
                   <div className="flex items-center gap-2">
@@ -174,9 +174,9 @@ export function MessageList({ address, messages, onMessageSelect, selectedMessag
                   size="sm"
                   variant="ghost"
                   onClick={(e) => deleteMessage(message.id, e)}
-                  className="shrink-0 h-8 w-8 p-0 hover:bg-destructive/10 hover:text-destructive"
+                  className="shrink-0 h-7 w-7 sm:h-8 sm:w-8 p-0 hover:bg-destructive/10 hover:text-destructive"
                 >
-                  <Trash2 className="h-4 w-4" />
+                  <Trash2 className="h-3 w-3 sm:h-4 sm:w-4" />
                 </Button>
               </div>
             </div>

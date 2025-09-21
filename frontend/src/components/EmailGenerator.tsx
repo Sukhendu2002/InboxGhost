@@ -64,29 +64,29 @@ export function EmailGenerator({ onAddressGenerated, currentAddress: propCurrent
 
   return (
     <Card className="w-full max-w-2xl mx-auto">
-      <CardHeader className="text-center">
-        <CardTitle className="flex items-center justify-center gap-2">
-          <Mail className="h-6 w-6" />
+      <CardHeader className="text-center pb-4 sm:pb-6">
+        <CardTitle className="flex items-center justify-center gap-2 text-lg sm:text-xl">
+          <Mail className="h-5 w-5 sm:h-6 sm:w-6" />
           Generate Disposable Email
         </CardTitle>
-        <CardDescription>
+        <CardDescription className="text-sm sm:text-base">
           Create a temporary email address that expires automatically
         </CardDescription>
       </CardHeader>
-      <CardContent className="space-y-4">
-        <div className="flex gap-2">
+      <CardContent className="space-y-4 px-4 sm:px-6">
+        <div className="flex flex-col sm:flex-row gap-2 sm:gap-2">
           <Input
             placeholder="Custom alias (optional)"
             value={customAlias}
             onChange={(e) => setCustomAlias(e.target.value)}
-            className="flex-1"
+            className="flex-1 text-sm sm:text-base"
             pattern="[a-zA-Z0-9-]{3,20}"
             maxLength={20}
           />
           <Button 
             onClick={generateAddress} 
             disabled={isGenerating}
-            className="min-w-[120px]"
+            className="min-w-[120px] w-full sm:w-auto text-sm sm:text-base"
           >
             {isGenerating ? (
               <>
@@ -100,30 +100,31 @@ export function EmailGenerator({ onAddressGenerated, currentAddress: propCurrent
         </div>
 
         {currentAddress && (
-          <div className="space-y-3 p-4 bg-muted rounded-lg">
-            <div className="flex items-center justify-between">
+          <div className="space-y-3 p-3 sm:p-4 bg-muted rounded-lg">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
               <span className="text-sm font-medium">Your disposable email:</span>
               {expiresAt && (
-                <Badge variant="secondary" className="flex items-center gap-1">
+                <Badge variant="secondary" className="flex items-center gap-1 w-fit text-xs">
                   <Clock className="h-3 w-3" />
                   Expires in {formatExpiryTime(expiresAt)}
                 </Badge>
               )}
             </div>
             
-            <div className="flex items-center gap-2 p-3 bg-background rounded border">
-              <code className="flex-1 text-sm font-mono">{currentAddress}</code>
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 p-2 sm:p-3 bg-background rounded border">
+              <code className="flex-1 text-xs sm:text-sm font-mono break-all sm:break-normal overflow-hidden">{currentAddress}</code>
               <Button
                 size="sm"
                 variant="outline"
                 onClick={copyToClipboard}
-                className="shrink-0"
+                className="shrink-0 w-full sm:w-auto"
               >
-                <Copy className="h-4 w-4" />
+                <Copy className="h-4 w-4 mr-2 sm:mr-0" />
+                <span className="sm:hidden">Copy Email</span>
               </Button>
             </div>
             
-            <p className="text-xs text-muted-foreground">
+            <p className="text-xs text-muted-foreground text-center sm:text-left">
               Use this email address for signups and verification. Messages will appear below in real-time.
             </p>
           </div>
